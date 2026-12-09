@@ -381,6 +381,27 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
 .pay small{font-size:12px;color:var(--muted)}
 .final-total{font-size:clamp(40px,7vw,96px)}
 .sum-total{font-size:32px}
+/* ориентир на спринты 2–4 и пометки без цены */
+.orient{display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--bg)}
+.orient-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.orient-sum{font-size:28px;font-weight:600;letter-spacing:-.015em;color:var(--accent);font-variant-numeric:tabular-nums}
+.orient p{margin:0;font-size:14px;color:var(--soft);line-height:1.5}
+.orient-wide{padding:24px 28px}
+.orient-wide .orient-sum{font-size:clamp(28px,3.4vw,40px)}
+.orient-wide p{font-size:16px;max-width:70ch}
+.price-note{background:transparent;color:var(--fg);border:1px dashed var(--line-strong)}
+.price-note .price-label{color:var(--muted);opacity:1}
+.note-big{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.note-foot{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.note-mini{font-size:18px!important;color:var(--soft)}
+.src-note{color:var(--soft);border-style:dashed}
+.row-side.no-cost:empty{display:none}
+.card-note{background:var(--surface);color:var(--fg);border:1px dashed var(--line-strong)}
+.card-note .card-num{opacity:.6;color:var(--muted)}
+.card-note .card-unit{opacity:1;color:var(--muted)}
+.card-note .card-price{font-size:18px;white-space:normal;color:var(--soft)}
+
+.row-meta:empty{display:none}
 </style>
 </head>
 <body>
@@ -409,8 +430,8 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     <div class="hero-meta">2026 · черновик для команды Dizio · версия от 09.12</div>
     <h1>Dizio: 4 спринта</h1>
     <div class="bracket">[ роадмап и смета от <a href="https://flowerteam.ru" target="_blank" rel="noopener">flowerteam.ru</a> ]</div>
-    <p>Четыре спринта по две недели, с учётом новогодних праздников. Первый уже идёт: это исходная цена сайта, 156 000 ₽, и к 25.12 сайт с каталогом, карточкой, корзиной и заявкой менеджеру работает на dizio.ru. Дальше сайт растёт вместе с соцсетями и подкастом: новые разделы, трекер заказа в Telegram и Max, блог, личный кабинет. Цены спринтов 2–4 черновые и уточняются по составу фич.</p>
-    <div class="rates"><span class="rate"><b>2&nbsp;000&nbsp;₽/ч</b> дизайн, тексты и разработка</span><span class="rate"><b>≈ 30 ч</b> в неделю на проект</span><span class="rates-note">Ставка и часы из смет сайта и брендинга Dizio, цена спринта 1 — из графика платежей. Где задачи в сметах нет, стоит «черновая оценка».</span></div>
+    <p>Четыре спринта по две недели, с учётом новогодних праздников. Первый уже идёт: это исходная цена сайта, 156 000 ₽, и к 25.12 сайт с каталогом, карточкой, корзиной и заявкой менеджеру работает на dizio.ru. Дальше сайт растёт вместе с соцсетями и подкастом: новые разделы, трекер заказа в Telegram и Max, блог, личный кабинет. Цены фиксируем только на текущий спринт, на спринты 2–4 дан общий ориентир.</p>
+    <div class="rates"><span class="rate"><b>≈ 30 ч</b> в неделю на проект</span><span class="rates-note">Спринт 1 — исходная цена сайта по графику платежей. Цены спринтов 2–4 фиксируются перед стартом каждого спринта.</span></div>
     <div class="legend">
       <span class="flabel">Приоритет:</span>
       <span class="prio p1">Обязательно</span><span>без этого нельзя обойтись</span>
@@ -450,13 +471,12 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   <div class="layout">
     <main class="services" id="sprints"></main>
 
-    <aside class="sum" aria-label="Итог роадмапа">
-      <div class="sum-label">[ итого за 4 спринта, черновик ]</div>
-      <div class="sum-total" data-total>0 ₽</div>
-      <ul class="sum-lines" data-lines></ul>
+    <aside class="sum" aria-label="Стоимость">
+      <div class="sum-label">[ спринт 1 · фиксированно ]</div>
+      <div class="sum-total">156&nbsp;000&nbsp;₽</div>
+      <ul class="sum-lines"><li><span>Аванс 30%</span><span>46&nbsp;800&nbsp;₽</span></li><li><span>После утверждения дизайна 40%</span><span>62&nbsp;400&nbsp;₽</span></li><li><span>После запуска 30%</span><span>46&nbsp;800&nbsp;₽</span></li></ul>
+      <div class="orient"><div class="orient-label">Ориентир на спринты 2–4</div><div class="orient-sum">≈250–310&nbsp;тыс.&nbsp;₽</div><p>Личный кабинет и бэкенд оцениваются отдельно после оценки программиста. Точная цена каждого спринта фиксируется перед его стартом по фактическому составу задач.</p></div>
       <dl class="meta">
-        <div><dt>Как посчитано</dt><dd data-hours-total></dd></div>
-        <div><dt>Без цены</dt><dd data-split></dd></div>
         <div><dt>Срок</dt><dd>07.12 — 19.02. Запуск сайта 25.12, запас 28–30.12, праздники 31.12 — 10.01</dd></div>
       </dl>
       <div class="actions">
@@ -470,19 +490,20 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   <div class="later-head">
     <div class="bracket">[ после 4 спринтов ]</div>
     <h2>Бэклог: что дальше</h2>
-    <p>Функции, которые обсуждали, но которые не входят в первые два месяца. Их сумма не входит в итог. Где оценки нет, нужен бэкенд, 3D-модели или решение команды.</p>
+    <p>Функции, которые обсуждали, но которые не входят в первые два месяца. Где оценки нет, нужен бэкенд, 3D-модели или решение команды.</p>
   </div>
   <section class="svc backlog" id="backlog"></section>
 
   <section class="final" id="itog" aria-labelledby="final-total">
     <div class="final-head">
       <div>
-        <div class="bracket">[ роадмап проекта · черновая вилка ]</div>
-        <h2 class="final-total" id="final-total" data-total>0 ₽</h2>
+        <div class="bracket">[ спринт 1 · фиксированная цена ]</div>
+        <h2 class="final-total" id="final-total">156&nbsp;000&nbsp;₽</h2>
       </div>
     </div>
-    <p class="final-meta" data-final-meta></p>
+    <p class="final-meta">Спринт 1 (07.12 — 25.12) — исходная цена сайта по графику платежей: 46&nbsp;800 + 62&nbsp;400 + 46&nbsp;800&nbsp;₽. Корзина, избранное и оформление ВК входят без доплаты.</p>
     <div class="cards" data-cards></div>
+    <div class="orient orient-wide"><div class="orient-label">Ориентир на спринты 2–4</div><div class="orient-sum">≈250–310&nbsp;тыс.&nbsp;₽</div><p>Личный кабинет и бэкенд оцениваются отдельно после оценки программиста. Точная цена каждого спринта фиксируется перед его стартом по фактическому составу задач.</p></div>
     <div class="actions">
       <button type="button" class="btn btn-primary" data-copy>Скопировать роадмап</button>
       <button type="button" class="btn btn-ghost" data-reset>Вернуть всё в план</button>
@@ -508,7 +529,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
 </div>
 
 <div class="mbar">
-  <div class="mbar-total"><span>Итого, черновик</span><strong data-total>0 ₽</strong></div>
+  <div class="mbar-total"><span>Спринт 1 · фиксированно</span><strong>156&nbsp;000&nbsp;₽</strong></div>
   <a class="btn btn-primary btn-sm" href="#itog">К итогу</a>
 </div>
 
@@ -606,7 +627,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     },
     {
       id: 's4', num: '04', title: 'Личный кабинет и рост продаж', start: '2027-02-08', end: '2027-02-19', status: 'plan',
-      lead: 'Старт бэкенда по ТЗ из 3-го спринта. Для кабинета, скорее всего, нужен отдельный программист: цену назовём после его оценки. Параллельно небольшие доработки, которые помогают продавать.',
+      lead: 'Старт бэкенда по ТЗ из 3-го спринта. Для кабинета, скорее всего, нужен отдельный программист: оценим его вместе с программистом. Параллельно небольшие доработки, которые помогают продавать.',
       goal: 'К 19.02: первая версия личного кабинета (если оценка подтвердит срок), кросс-продажа, отзывы в карточке, аналитика заявок.',
       tasks: [
         { short: 'Личный кабинет', name: 'Личный кабинет: вход, «добавить в проект», избранное в аккаунте', why: 'Дизайнер заходит, собирает проект из моделей и отправляет его на просчёт. Нужен бэкенд и, скорее всего, отдельный программист.', prio: 'p2', h: [0, 0], src: 'ask', dev: true, g: ['2027-02-08', '2027-02-19'] },
@@ -630,7 +651,10 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   ];
   const NOT_DOING = 'Онлайн-оплату и рассрочку не делаем: счёт менеджер выставляет вручную. ИИ-чат-бот сейчас лишний.';
 
-  SPRINTS.forEach(s => s.tasks.forEach((t, i) => { t.id = s.id + '_' + i; t.fx = !!s.fixed; }));
+  SPRINTS.forEach(s => s.tasks.forEach((t, i) => { t.id = s.id + '_' + i; t.fx = !!s.fixed; t.later = !s.fixed; }));
+  BACKLOG.forEach(t => { t.later = true; });
+  const FIXED_NOTE = 'Цена фиксируется перед стартом спринта';
+  const ORIENT = 'Ориентир на спринты 2–4: ≈250–310 тыс. ₽. Личный кабинет и бэкенд оцениваются отдельно после оценки программиста. Точная цена каждого спринта фиксируется перед его стартом по фактическому составу задач.';
   const ALL = SPRINTS.flatMap(s => s.tasks);
   const hSum = t => t.h[0] + t.h[1];
   // вилка задачи в рублях: [от, до] или null, если цены нет
@@ -651,11 +675,12 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   let filter = 'all';
   const isOn = t => t.fx || t.inc || state.on[t.id];
 
-  const srcChip = t => `<span class="src${SRC[t.src][1]}">${SRC[t.src][0]}</span>`;
+  const srcChip = t => t.later ? '' : `<span class="src${SRC[t.src][1]}">${SRC[t.src][0]}</span>`;
   const statChip = t => t.st === 'done' ? '<span class="stat s-done">сделано</span>' : t.st === 'wip' ? '<span class="stat s-wip">в работе</span>' : '';
   const kindChip = t => t.kind === 'brand' ? '<span class="chip">бренд и соцсети</span>' : '';
-  const devChip = t => t.dev ? '<span class="src src-ask">нужна оценка программиста</span>' : '';
+  const devChip = t => t.dev && !t.later ? '<span class="src src-ask">нужна оценка программиста</span>' : '';
   const priceText = t => {
+    if (t.later) return '';
     if (t.inc) return 'входит в базу';
     if (t.src === 'free') return 'без доплаты';
     if (t.src === 'brand0') return '0 ₽';
@@ -663,6 +688,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     return t.fx ? rub(r[0]) : (t.src === 'draft' ? '≈ ' : '') + rr(r[0], r[1]);
   };
   const hoursText = t => {
+    if (t.later) return '';
     if (t.inc) return 'в составе разработки';
     if (t.src === 'brand0') return 'входит в брендбук';
     if (t.rub) return t.unit;
@@ -675,8 +701,8 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   const rowHTML = (t, withSwitch) => `<div class="row${withSwitch ? ' row-click' : ''}" data-row="${t.id || ''}" data-prio="${t.prio}">
       <div class="row-main"><div class="row-head"><span class="row-name">${esc(t.name)}</span><span class="prio ${t.prio}">${PRIO[t.prio]}</span>${statChip(t)}${kindChip(t)}</div>
       <p class="row-why">${esc(t.why)}</p>
-      <div class="row-meta">${srcChip(t)}${devChip(t)}</div>${t.split ? `<div class="split">${esc(t.split)}</div>` : ''}</div>
-      <div class="row-side">${withSwitch ? `<button type="button" class="switch" role="switch" aria-checked="true" aria-label="В плане: ${esc(t.name)}" data-sw="${t.id}"></button>` : ''}
+      <div class="row-meta">${srcChip(t)}${devChip(t)}</div>${t.split && !t.later ? `<div class="split">${esc(t.split)}</div>` : ''}</div>
+      <div class="row-side${t.later ? ' no-cost' : ''}">${withSwitch ? `<button type="button" class="switch" role="switch" aria-checked="true" aria-label="В плане: ${esc(t.name)}" data-sw="${t.id}"></button>` : ''}
       <span class="row-cost"><span class="row-price">${priceText(t)}</span><span class="row-hours">${hoursText(t)}</span></span></div></div>`;
 
   function renderSprints() {
@@ -684,19 +710,19 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     <section class="svc" id="${s.id}" data-sp="${s.id}">
       <button type="button" class="sp-toggle" aria-expanded="false" aria-controls="${s.id}-body" data-toggle="${s.id}">
         <div class="svc-title"><span class="num">${s.num} / спринт · ${fmt(s.start)} — ${fmt(s.end)}</span><h2>${esc(s.title)}</h2>
-          <div class="sp-sub">${s.status === 'wip' ? '<span class="stat s-wip">идёт сейчас</span>' : '<span class="stat" style="border:1px solid var(--line-strong);color:var(--muted)">в плане</span>'}${s.fixed ? '<span class="stat" style="background:var(--accent);color:#000">фиксированная цена</span>' : '<span class="src src-draft">цена уточняется</span>'}<span data-sp-meta></span></div></div>
+          <div class="sp-sub">${s.status === 'wip' ? '<span class="stat s-wip">идёт сейчас</span>' : '<span class="stat" style="border:1px solid var(--line-strong);color:var(--muted)">в плане</span>'}<span data-sp-meta></span></div></div>
         <span class="sp-chev">${CHEVRON}</span>
       </button>
-      <div class="sp-mini"><strong data-sp-sum></strong><span>${s.tasks.length} ${plural(s.tasks.length, ['задача', 'задачи', 'задач'])} · нажмите, чтобы раскрыть</span></div>
+      <div class="sp-mini"><strong data-sp-sum class="${s.fixed ? '' : 'note-mini'}">${s.fixed ? '' : FIXED_NOTE}</strong><span>${s.tasks.length} ${plural(s.tasks.length, ['задача', 'задачи', 'задач'])} · нажмите, чтобы раскрыть</span></div>
       <div class="svc-body" id="${s.id}-body">
         <p class="svc-lead">${esc(s.lead)}</p>
         <p class="goal"><b>Итог спринта.</b> ${esc(s.goal)}</p>
         ${s.risks ? `<div class="risks"><h4>Риски спринта</h4><ul>${s.risks.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}
-        <div class="price-box${s.fixed ? '' : ' price-draft'}"><div class="price-main"><span class="price-label">${s.fixed ? 'Фиксированная цена сайта по графику платежей' : 'Черновая вилка · уточняется'}</span><strong class="price-big" data-sp-sum></strong></div><span class="price-meta" data-sp-meta2></span></div>
+        ${s.fixed ? `<div class="price-box"><div class="price-main"><span class="price-label">Фиксированная цена сайта по графику платежей</span><strong class="price-big" data-sp-sum></strong></div><span class="price-meta" data-sp-meta2></span></div>` : `<div class="price-box price-note"><div class="price-main"><span class="price-label">Стоимость спринта</span><strong class="note-big">${FIXED_NOTE}</strong></div><span class="price-meta" data-sp-meta2></span></div>`}
         ${s.pays ? `<div class="pays">${s.pays.map((p, i) => `<div class="pay"><span class="card-num">${String(i + 1).padStart(2, '0')} /</span><b>${rub(p[1])}</b><span>${esc(p[0])}</span><small>${esc(p[2])}</small></div>`).join('')}</div>` : ''}
-        <div><div class="group-head"><span class="group-title">Задачи спринта</span><span class="group-hint">${s.fixed ? 'Состав входит в фиксированную цену' : 'Переключатель убирает задачу из плана и вилки'}</span></div>
+        <div><div class="group-head"><span class="group-title">Задачи спринта</span><span class="group-hint">${s.fixed ? 'Состав входит в фиксированную цену' : 'Переключатель убирает задачу из плана'}</span></div>
         ${s.tasks.map(t => rowHTML(t, !s.fixed && !t.inc)).join('')}</div>
-        <div class="svc-foot"><div><span class="svc-foot-label">Итого за спринт</span><strong data-sp-sum></strong></div><span class="svc-foot-meta" data-sp-meta3></span></div>
+        ${s.fixed ? `<div class="svc-foot"><div><span class="svc-foot-label">Итого за спринт</span><strong data-sp-sum></strong></div><span class="svc-foot-meta" data-sp-meta3></span></div>` : `<div class="svc-foot"><div><span class="svc-foot-label">Стоимость спринта</span><strong class="note-foot">${FIXED_NOTE}</strong></div><span class="svc-foot-meta" data-sp-meta3></span></div>`}
       </div>
     </section>`).join('');
   }
@@ -708,7 +734,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       <div class="svc-head"><div class="svc-title"><span class="num">05 / после 19.02</span><h2>Бэклог</h2></div></div>
       <div>${BACKLOG.map(t => rowHTML(t, false)).join('')}</div>
       <p class="no"><b>Не делаем.</b> ${esc(NOT_DOING)}</p>
-      <div class="svc-foot"><div><span class="svc-foot-label">Что уже можно оценить</span><strong>${rub(sumH * RATE)}</strong></div><span class="svc-foot-meta">${hoursWord(sumH)} по ставке сметы + поддержка 10 000 ₽ в месяц. 3D-студия, ИИ-примерка, автоматический трекер и конфигуратор опор — после оценки программиста.</span></div>`;
+    `;
   }
 
   const gCollapsed = {};
@@ -797,10 +823,9 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     c.sp.forEach(x => {
       const el = document.getElementById(x.s.id);
       const off = x.s.tasks.filter(t => !isOn(t)).length;
-      el.querySelectorAll('[data-sp-sum]').forEach(n => { n.textContent = spMoney(x); });
-      const hrsTxt = x.s.fixed ? `${hoursWord(x.h)} работы` : `${x.h}–${x.hHi} ч`;
-      const m = `${hrsTxt} · ${fmt(x.s.start)} — ${fmt(x.s.end)}${x.ask ? ` · без цены: ${x.ask} ${plural(x.ask, ['задача', 'задачи', 'задач'])}` : ''}${off ? ` · убрано: ${off}` : ''}`;
-      el.querySelector('[data-sp-meta]').textContent = `${spMoney(x)} · ${hrsTxt}`;
+      if (x.s.fixed) el.querySelectorAll('[data-sp-sum]').forEach(n => { n.textContent = spMoney(x); });
+      const m = `${fmt(x.s.start)} — ${fmt(x.s.end)}${off ? ` · убрано из плана: ${off}` : ''}`;
+      el.querySelector('[data-sp-meta]').textContent = x.s.fixed ? `${spMoney(x)} · ${hoursWord(x.h)} работы` : `${x.s.tasks.length} ${plural(x.s.tasks.length, ['задача', 'задачи', 'задач'])} · ${fmt(x.s.start)} — ${fmt(x.s.end)}`;
       el.querySelector('[data-sp-meta2]').textContent = x.s.fixed ? `${hoursWord(x.h)} · 46 800 + 62 400 + 46 800 ₽ · корзина, избранное и правки по созвону без доплаты` : m;
       el.querySelector('[data-sp-meta3]').textContent = m;
       el.classList.toggle('is-open', !!state.open[x.s.id]);
@@ -814,21 +839,15 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       document.querySelectorAll(`[data-gt="${t.id}"]`).forEach(n => { n.style.opacity = on ? '' : '.3'; });
     });
     document.querySelectorAll('#backlog .row').forEach(r => r.classList.toggle('is-hidden', filter !== 'all' && r.dataset.prio !== filter));
-    const tot = '≈ ' + rr(c.lo, c.hi);
-    document.querySelectorAll('[data-total]').forEach(n => { n.textContent = tot; });
-    document.querySelector('[data-lines]').innerHTML = c.sp.map(x => `<li><span>${x.s.num} · ${esc(x.s.title)}</span><span>${spMoney(x)}</span></li>`).join('');
-    document.querySelector('[data-hours-total]').textContent = `Спринт 1 — фиксированно ${rub(c.sp[0].lo)}. Спринты 2–4 — черновая вилка ${rr(c.rest[0], c.rest[1])}, уточняется по составу фич.`;
-    document.querySelector('[data-split]').textContent = c.ask ? `${c.ask} ${plural(c.ask, ['задача', 'задачи', 'задач'])} без цены: личный кабинет, промокоды, носители, ведение соцсетей, маскот. Их цена добавится после оценки.` : 'Все задачи оценены.';
-    document.querySelector('[data-final-meta]').textContent = `Спринт 1 — исходная цена сайта по графику платежей: ${rub(c.sp[0].lo)}. Спринты 2–4 — черновая вилка ${rr(c.rest[0], c.rest[1])} по ставке ${rub(RATE)}/ч: нижняя граница — часы из смет или черновой оценки, верхняя — +50% на неизвестные. ${c.ask ? `Ещё ${c.ask} ${plural(c.ask, ['задача', 'задачи', 'задач'])} без цены, в том числе личный кабинет: нужна оценка программиста.` : ''} Бэклог после 4 спринтов в сумму не входит.`;
-    document.querySelector('[data-cards]').innerHTML = c.sp.map(x => `<div class="card"><span class="card-num">${x.s.num} /</span><span class="card-name"><span>${esc(x.s.title)}</span><span class="card-unit">${fmt(x.s.start)} — ${fmt(x.s.end)} · ${x.s.fixed ? 'фиксированно' : 'уточняется'}</span></span><span class="card-price">${spMoney(x)}</span></div>`).join('');
+    document.querySelector('[data-cards]').innerHTML = c.sp.map(x => `<div class="card${x.s.fixed ? '' : ' card-note'}"><span class="card-num">${x.s.num} /</span><span class="card-name"><span>${esc(x.s.title)}</span><span class="card-unit">${fmt(x.s.start)} — ${fmt(x.s.end)}</span></span><span class="card-price">${x.s.fixed ? spMoney(x) : 'Цена фиксируется перед стартом спринта'}</span></div>`).join('');
     document.querySelectorAll('.fbtn[data-f]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
     save();
   }
 
   function summaryText() {
     const c = calc(); const Ls = ['Dizio · 4 спринта · роадмап проекта (черновик)', ''];
-    c.sp.forEach(x => { Ls.push(`Спринт ${x.s.num} · ${x.s.title} · ${fmt(x.s.start)}–${fmt(x.s.end)} · ${spMoney(x)}${x.s.fixed ? '' : ' (уточняется)'}`); x.on.forEach(t => Ls.push(`  — ${t.name} [${PRIO[t.prio]}] ${priceText(t)}`)); Ls.push(''); });
-    Ls.push(`Итого: ${'≈ ' + rr(c.lo, c.hi)}${c.ask ? ` + ${c.ask} задач после оценки` : ''}`);
+    c.sp.forEach(x => { Ls.push(`Спринт ${x.s.num} · ${x.s.title} · ${fmt(x.s.start)}–${fmt(x.s.end)}${x.s.fixed ? ' · ' + spMoney(x) : ' · ' + FIXED_NOTE}`); x.on.forEach(t => Ls.push(`  — ${t.name} [${PRIO[t.prio]}]${!t.later && priceText(t) ? ' ' + priceText(t) : ''}`)); Ls.push(''); });
+    Ls.push(ORIENT);
     return Ls.join('\n').replace(/\u00a0/g, ' ');
   }
   async function copy(text, statusSel) {
@@ -840,7 +859,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
 
   document.getElementById('terms').innerHTML = [
     'Спринт 1 — исходная цена сайта по графику платежей: 46 800 + 62 400 + 46 800 = 156 000 ₽. Корзина, избранное и правки по созвону 08.12 входят без доплаты.',
-    'Спринты 2–4 — черновая вилка, цена уточняется по составу фич. Нижняя граница — часы × 2 000 ₽/ч из смет или черновой оценки, верхняя — +50% на неизвестные.',
+    'Цены фиксируются только на текущий спринт. Ориентир на спринты 2–4: ≈250–310 тыс. ₽. Точная цена каждого спринта фиксируется перед его стартом по фактическому составу задач.',
     'Личный кабинет, промокоды, 3D и другие сложные функции считаем после оценки программиста: для них может понадобиться отдельный разработчик.',
     'Оформление ВК входит в брендбук и стоит 0 ₽. Остальные соцсети, подкаст и бокс образцов считаются отдельно.',
     'Спринт длится две недели, ≈ 30 рабочих часов в неделю. Праздники 31.12 — 10.01 в спринты не входят.',
