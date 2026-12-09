@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
-<title>Роадмап сайта Dizio · 4 спринта</title>
-<meta name="description" content="Роадмап и смета сайта Dizio на 4 спринта. Студия Flower, flowerteam.ru">
+<title>Dizio: 4 спринта · роадмап проекта</title>
+<meta name="description" content="Роадмап и смета по проекту Dizio на 4 спринта: сайт, соцсети, подкаст, носители. Студия Flower, flowerteam.ru">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Роадмап сайта Dizio · 4 спринта">
-<meta property="og:description" content="Роадмап и смета сайта Dizio на 4 спринта. Студия Flower, flowerteam.ru">
+<meta property="og:title" content="Dizio: 4 спринта · роадмап проекта">
+<meta property="og:description" content="Роадмап и смета по проекту Dizio на 4 спринта: сайт, соцсети, подкаст, носители. Студия Flower, flowerteam.ru">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Crect width='29' height='29' rx='6' fill='%23000'/%3E%3Cpath fill='%23FFBB00' d='M25.43 14.01l2.6 2.6h-9.69l-2.6-2.6h9.69zM9.69 11.42l2.6 2.6H2.6L0 11.42h9.69zM14.01 25.43l-2.59 2.6v-9.69l2.59-2.6v9.69zM16.61 9.69l-2.6 2.59V2.6L16.61 0v9.69zM20.24 12.28h-3.63l6.92-6.92h3.63l-6.92 6.92zM15.74 20.42v-3.81l6.92 6.92v3.63l-6.92-6.74zM5.36 4.67V1.04l6.92 6.93v3.45L5.36 4.67zM7.79 15.74h3.63l-6.78 6.93H1.04l6.75-6.93zM12.28 14.01l1.73-1.73 1.73 1.73-1.73 1.73-1.73-1.73z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,34 +309,58 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
 .goal{margin:0;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-tint);border-radius:0 var(--r) var(--r) 0;color:var(--soft);font-size:15px}
 .goal b{color:var(--fg)}
 
-/* диаграмма Ганта */
-.gantt-wrap{margin-bottom:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;gap:18px}
-.gantt-scroll{overflow-x:auto}
-.gantt{min-width:880px;display:grid;grid-template-columns:230px minmax(0,1fr);font-size:13px}
-.g-head{display:contents}
-.g-lab{padding:8px 12px 8px 0;border-top:1px solid var(--line);color:var(--soft);min-width:0;display:flex;align-items:center;gap:8px}
-.g-lab.sp{color:var(--fg);font-weight:700;font-size:14px;cursor:pointer}
-.g-lab.sp:hover{color:var(--accent)}
-.g-track{position:relative;border-top:1px solid var(--line);min-height:34px}
-.g-scale{position:relative;height:40px}
-.g-wk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding:4px 6px;font-size:11px;color:var(--muted);white-space:nowrap}
-.g-wk b{display:block;color:var(--soft);font-weight:600}
-.g-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.g-hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px)}
-.g-bar{position:absolute;top:7px;height:20px;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;color:var(--accent-ink)}
-.g-bar.sp{top:5px;height:24px;background:var(--fg);color:#000;font-size:12px}
+/* диаграмма Ганта: отдельный контейнер, прокрутка внутри, колонка названий закреплена */
+.gantt-wrap{margin-bottom:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px);display:grid;gap:16px;min-width:0}
+.gantt-wrap .group-head{padding-bottom:0}
+.g-lg{display:inline-flex;align-items:center;gap:8px}
+.g-lg::before{content:"";width:26px;height:12px;border-radius:4px;background:var(--surface-2)}
+.g-lg-done::before{background:#6fbf73}
+.g-lg-now::before{background:var(--accent)}
+.g-lg-buf::before{background:transparent;border:1px dashed var(--muted)}
+.g-lg-ms::before{width:11px;height:11px;border-radius:2px;background:var(--fg);transform:rotate(45deg);margin:0 7px}
+.g-lg-today::before{width:2px;height:16px;border-radius:0;background:#ff7a59;margin:0 12px}
+.g-lg-hol::before{background:rgba(255,255,255,.09)}
+.gantt-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.gantt{--lab:300px;--day:28px;--tl:calc(var(--day) * var(--days));display:grid;grid-template-columns:var(--lab) var(--tl);width:max-content;font-size:15px}
+@media (max-width:640px){.gantt{--lab:168px;--day:24px;font-size:14px}}
+.g-lab{position:sticky;left:0;z-index:4;background:var(--surface);border-right:1px solid var(--line-strong);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;min-height:50px;color:var(--soft);line-height:1.3}
+@media (max-width:640px){.g-lab{padding:8px 10px;min-height:46px}}
+.g-track{position:relative;border-top:1px solid var(--line);min-height:50px;background:var(--bg)}
+.g-scale .g-track,.g-scale.g-lab{min-height:0;height:72px;border-top:0}
+.g-mon{position:absolute;top:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-left:10px;white-space:nowrap}
+.g-wk{position:absolute;top:32px;bottom:0;border-left:1px solid var(--line);padding:8px 0 0 10px;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.g-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+.g-hol{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.045)}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:#ff7a59;z-index:3;opacity:.85}
+.g-scale .g-today span{position:absolute;top:6px;left:6px;font-size:12px;font-weight:700;color:#ff9a7f;white-space:nowrap}
+/* точки утверждения */
+.g-ms-row .g-lab,.g-ms-row.g-lab{min-height:116px}
+.g-ms-row.g-track{min-height:116px}
+.g-ms{position:absolute;top:50%;width:12px;height:12px;margin-left:-6px;transform:translateY(-50%) rotate(45deg);background:var(--fg);border-radius:2px;z-index:2}
+.g-msl{position:absolute;white-space:nowrap;font-size:13px;line-height:1.3;color:var(--soft);z-index:2}
+.g-msl b{display:block;color:var(--fg);font-weight:600;font-size:14px}
+.g-msl.up{bottom:calc(50% + 14px)}
+.g-msl.down{top:calc(50% + 14px)}
+.g-msl.end{transform:translateX(-100%);padding-right:20px;text-align:right}
+/* группы спринтов */
+.g-sp .g-lab,.g-sp.g-lab{background:#141414;color:var(--fg);font-weight:700;font-size:16px;cursor:pointer;user-select:none}
+.g-sp.g-track{background:#141414}
+.g-sp .g-grid{opacity:.35}
+.g-sp-num{color:var(--accent)}
+.g-chev{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);transition:transform .2s;margin-left:auto}
+.g-chev svg{width:12px;height:12px}
+.g-sp.is-collapsed .g-chev{transform:rotate(-90deg)}
+.g-row.is-hidden{display:none}
+.g-name{min-width:0;overflow-wrap:anywhere}
+/* полосы */
+.g-bar{position:absolute;top:50%;height:26px;margin-top:-13px;border-radius:6px;background:#3a3a3a;z-index:1}
+.g-bar.done{background:#6fbf73}
+.g-bar.wip{background:var(--accent)}
+.g-bar.buf{background:transparent;border:1px dashed var(--muted)}
+.g-bar.sp{height:16px;margin-top:-8px;border-radius:8px;background:#e8e8e8}
 .g-bar.sp.now{background:var(--accent)}
-.g-bar.t1{background:var(--accent)}
-.g-bar.t2{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-.g-bar.t3{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--soft)}
-.g-bar.tq{background:transparent;border:1px dashed #ff7a59;color:#ff9a7f}
-.g-bar.done{background:#1f3a1f;color:#8fe08f;border:0}
-.g-bar.done::after{content:" ✓"}
-.g-bar.wip{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.18) 0 6px,transparent 6px 12px)}
-.g-today{position:absolute;top:0;bottom:0;width:2px;background:#ff7a59;z-index:2}
-.g-today span{position:absolute;top:-2px;left:4px;font-size:10px;font-weight:700;color:#ff9a7f;white-space:nowrap}
-.g-ms{position:absolute;top:8px;width:14px;height:14px;transform:translateX(-7px) rotate(45deg);background:#ff7a59;z-index:1}
-.g-body{position:relative}
+.g-blab{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:var(--soft);padding-left:10px;z-index:2}
+.g-blab.sp{color:var(--fg)}
 .g-note{margin:0;color:var(--muted);font-size:13px}
 
 .backlog .row-price{color:var(--soft)}
@@ -383,13 +407,13 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   </header>
   <section class="hero">
     <div class="hero-meta">2026 · черновик для команды Dizio · версия от 09.12</div>
-    <h1>Сайт Dizio: 4 спринта</h1>
+    <h1>Dizio: 4 спринта</h1>
     <div class="bracket">[ роадмап и смета от <a href="https://flowerteam.ru" target="_blank" rel="noopener">flowerteam.ru</a> ]</div>
     <p>Четыре спринта по две недели, с учётом новогодних праздников. Первый уже идёт: это исходная цена сайта, 156 000 ₽, и к 25.12 сайт с каталогом, карточкой, корзиной и заявкой менеджеру работает на dizio.ru. Дальше сайт растёт вместе с соцсетями и подкастом: новые разделы, трекер заказа в Telegram и Max, блог, личный кабинет. Цены спринтов 2–4 черновые и уточняются по составу фич.</p>
     <div class="rates"><span class="rate"><b>2&nbsp;000&nbsp;₽/ч</b> дизайн, тексты и разработка</span><span class="rate"><b>≈ 30 ч</b> в неделю на проект</span><span class="rates-note">Ставка и часы из смет сайта и брендинга Dizio, цена спринта 1 — из графика платежей. Где задачи в сметах нет, стоит «черновая оценка».</span></div>
     <div class="legend">
       <span class="flabel">Приоритет:</span>
-      <span class="prio p1">Обязательно</span><span>без этого сайт не работает</span>
+      <span class="prio p1">Обязательно</span><span>без этого нельзя обойтись</span>
       <span class="prio p2">Важно</span><span>усиливает продажи, делаем в своём спринте</span>
       <span class="prio p3">Можно позже</span><span>переносим без вреда</span>
       <span class="prio pq">Решить</span><span>ждёт решения команды</span>
@@ -397,14 +421,17 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   </section>
 
   <section class="gantt-wrap" aria-labelledby="gantt-title">
-    <div class="group-head"><span class="group-title" id="gantt-title">Диаграмма Ганта · 07.12 — 19.02</span><span class="group-hint">Нажмите на спринт, чтобы открыть его задачи</span></div>
+    <div class="group-head"><span class="group-title" id="gantt-title">Диаграмма Ганта · 07.12 — 19.02</span><span class="group-hint">Прокрутите вправо, чтобы увидеть весь срок · нажмите на спринт, чтобы свернуть его задачи</span></div>
     <div class="legend">
-      <span class="stat s-done">сделано</span><span class="stat s-wip">в работе</span>
-      <span><b style="color:#ff9a7f">◆</b> точка утверждения</span>
-      <span><b style="color:#ff9a7f">|</b> сегодня, 09.12</span>
-      <span>штриховка: праздники 31.12 — 10.01</span>
+      <span class="g-lg g-lg-done">сделано</span>
+      <span class="g-lg g-lg-now">в работе</span>
+      <span class="g-lg">в плане</span>
+      <span class="g-lg g-lg-buf">запас на правки</span>
+      <span class="g-lg g-lg-ms">утверждение и оплата</span>
+      <span class="g-lg g-lg-today">сегодня, 09.12</span>
+      <span class="g-lg g-lg-hol">праздники 31.12 — 10.01</span>
     </div>
-    <div class="gantt-scroll"><div class="gantt" id="gantt"></div></div>
+    <div class="gantt-scroll" id="gantt-scroll"><div class="gantt" id="gantt"></div></div>
     <p class="g-note">Даты условные: сдвигаются, если утверждение прототипа или дизайна занимает дольше, или данные по моделям приходят позже.</p>
   </section>
 
@@ -450,7 +477,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   <section class="final" id="itog" aria-labelledby="final-total">
     <div class="final-head">
       <div>
-        <div class="bracket">[ роадмап сайта · черновая вилка ]</div>
+        <div class="bracket">[ роадмап проекта · черновая вилка ]</div>
         <h2 class="final-total" id="final-total" data-total>0 ₽</h2>
       </div>
     </div>
@@ -684,26 +711,71 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       <div class="svc-foot"><div><span class="svc-foot-label">Что уже можно оценить</span><strong>${rub(sumH * RATE)}</strong></div><span class="svc-foot-meta">${hoursWord(sumH)} по ставке сметы + поддержка 10 000 ₽ в месяц. 3D-студия, ИИ-примерка, автоматический трекер и конфигуратор опор — после оценки программиста.</span></div>`;
   }
 
+  const gCollapsed = {};
   function renderGantt() {
-    const t0 = D(G0).getTime(), span = D(G1).getTime() - t0 + 864e5;
-    const L = s => ((D(s).getTime() - t0) / span * 100).toFixed(3) + '%';
-    const W = (a, b) => ((D(b).getTime() - D(a).getTime() + 864e5) / span * 100).toFixed(3) + '%';
+    const DAY = 864e5;
+    const t0 = D(G0).getTime();
+    const days = Math.round((D(G1).getTime() - t0) / DAY) + 1;
+    const di = s => Math.round((D(s).getTime() - t0) / DAY);
+    const X = s => `calc(var(--day) * ${di(s)})`;
+    const Wd = (a, b) => `calc(var(--day) * ${di(b) - di(a) + 1})`;
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const wk = []; { const d = D(G0); while (d <= D(G1)) { wk.push(iso(d)); d.setDate(d.getDate() + 7); } }
-    const bg = `<div class="g-hol" style="left:${L(HOL[0])};width:${W(HOL[0], HOL[1])}"></div>` + wk.map(w => `<div class="g-grid" style="left:${L(w)}"></div>`).join('') + `<div class="g-today" style="left:${L(TODAY)}"></div>`;
-    let html = `<div class="g-lab" style="border-top:0"></div><div class="g-scale">${wk.map(w => `<div class="g-wk" style="left:${L(w)}"><b>${fmt(w)}</b>нед.</div>`).join('')}<div class="g-today" style="left:${L(TODAY)}"><span>сегодня</span></div></div>`;
-    const MS = [['2026-12-11', 'Прототип утверждён'], ['2026-12-17', 'Дизайн утверждён · оплата 62 400 ₽'], ['2026-12-25', 'Запуск сайта · оплата 46 800 ₽'], ['2027-02-05', 'ТЗ кабинета и оценка программиста'], ['2027-02-19', 'Итог 4 спринтов']];
-    html += `<div class="g-lab">Точки утверждения и оплаты</div><div class="g-track">${bg}${MS.map(m => `<div class="g-ms" style="left:${L(m[0])}" title="${fmt(m[0])} · ${m[1]}"></div>`).join('')}</div>`;
+    const months = [['2026-12-07', 'Декабрь'], ['2027-01-01', 'Январь'], ['2027-02-01', 'Февраль']];
+    const grids = wk.slice(1).map(w => `<div class="g-grid" style="left:${X(w)}"></div>`).join('');
+    const hol = `<div class="g-hol" style="left:${X(HOL[0])};width:${Wd(HOL[0], HOL[1])}"></div>`;
+    const today = () => `<div class="g-today" style="left:calc(var(--day) * ${di(TODAY) + 0.5})"></div>`;
+    const bg = hol + grids + today();
+
+    let html = `<div class="g-lab g-scale"></div><div class="g-track g-scale">${hol}${grids}${months.map(m => `<div class="g-mon" style="left:${X(m[0])}">${m[1]}</div>`).join('')}${wk.map(w => `<div class="g-wk" style="left:${X(w)}">${fmt(w)}</div>`).join('')}</div>`;
+
+    const MS = [
+      ['2026-12-11', '11.12', 'Прототип утверждён', 'up'],
+      ['2026-12-17', '17.12', 'Дизайн утверждён, оплата 62 400 ₽', 'down'],
+      ['2026-12-25', '25.12', 'Запуск сайта, оплата 46 800 ₽', 'up'],
+      ['2027-02-05', '05.02', 'ТЗ кабинета и оценка программиста', 'down'],
+      ['2027-02-19', '19.02', 'Итог 4 спринтов', 'up end']
+    ];
+    html += `<div class="g-lab g-ms-row">Точки утверждения и оплаты</div><div class="g-track g-ms-row">${bg}${MS.map(m => {
+      const left = `calc(var(--day) * ${di(m[0]) + 0.5})`;
+      return `<div class="g-ms" style="left:${left}"></div><div class="g-msl ${m[3]}" style="left:calc(${left} - 10px)"><b>${m[1]}</b>${esc(m[2])}</div>`;
+    }).join('')}</div>`;
+
+    const row = (sid, lab, bar, labCls) => {
+      const col = gCollapsed[sid] ? ' is-hidden' : '';
+      return `<div class="g-lab g-row${col}" data-gs="${sid}">${lab}</div><div class="g-track g-row${col}" data-gs="${sid}">${bg}${bar}</div>`;
+    };
     SPRINTS.forEach(s => {
-      html += `<div class="g-lab sp" data-goto="${s.id}">${s.num} · ${esc(s.title)}</div><div class="g-track">${bg}<div class="g-bar sp${s.status === 'wip' ? ' now' : ''}" style="left:${L(s.start)};width:${W(s.start, s.end)}">${s.status === 'wip' ? 'идёт · ' : ''}${fmt(s.start)} — ${fmt(s.end)}</div></div>`;
+      const sl = `${s.status === 'wip' ? 'идёт · ' : ''}${fmt(s.start)} — ${fmt(s.end)}`;
+      const sbar = `<div class="g-bar sp${s.status === 'wip' ? ' now' : ''}" style="left:${X(s.start)};width:${Wd(s.start, s.end)}"></div><div class="g-blab sp" style="left:calc(${X(s.end)} + var(--day))">${sl}</div>`;
+      html += `<div class="g-lab g-sp${gCollapsed[s.id] ? ' is-collapsed' : ''}" data-gsp="${s.id}" role="button" tabindex="0" aria-expanded="${!gCollapsed[s.id]}"><span class="g-sp-num">${s.num}</span><span class="g-name">${esc(s.title)}</span><span class="g-chev">${CHEVRON}</span></div><div class="g-track g-sp" data-gsp="${s.id}">${bg}${sbar}</div>`;
       s.tasks.forEach(t => {
-        const cls = t.st === 'done' ? 'done' : 't' + t.prio.slice(1) + (t.st === 'wip' ? ' wip' : '');
-        const lab = t.inc || t.src === 'ask' || t.src === 'brand0' ? '' : hSum(t) + ' ч';
-        html += `<div class="g-lab" data-gt="${t.id}">${esc(t.short)}</div><div class="g-track" data-gt="${t.id}">${bg}<div class="g-bar ${cls}" style="left:${L(t.g[0])};width:${W(t.g[0], t.g[1])}" title="${esc(t.name)} · ${fmt(t.g[0])} — ${fmt(t.g[1])}">${lab}</div></div>`;
+        const cls = t.st === 'done' ? 'done' : t.st === 'wip' ? 'wip' : '';
+        const bar = `<div class="g-bar ${cls}" style="left:${X(t.g[0])};width:${Wd(t.g[0], t.g[1])}" title="${esc(t.name)} · ${fmt(t.g[0])} — ${fmt(t.g[1])}"></div>`;
+        html += row(s.id, `<span class="g-name" data-gt="${t.id}">${esc(t.short)}</span>`, bar);
       });
-      if (s.id === 's1') html += `<div class="g-lab">Запас на правки после запуска</div><div class="g-track">${bg}<div class="g-bar t3" style="left:${L('2026-12-28')};width:${W('2026-12-28', '2026-12-30')}">запас</div></div>`;
+      if (s.id === 's1') {
+                html += row(s.id, '<span class="g-name">Запас на правки после запуска</span>', `<div class="g-bar buf" style="left:${X('2026-12-28')};width:${Wd('2026-12-28', '2026-12-30')}"></div>`);
+      }
     });
-    document.getElementById('gantt').innerHTML = html;
+    const g = document.getElementById('gantt');
+    g.style.setProperty('--days', days);
+    g.innerHTML = html;
+  }
+  // при загрузке: текущая неделя у левого края шкалы
+  function scrollGanttToToday() {
+    const sc = document.getElementById('gantt-scroll');
+    const g = document.getElementById('gantt');
+    const lab = g.querySelector('.g-lab');
+    const day = (D(TODAY).getTime() - D(G0).getTime()) / 864e5;
+    const dayPx = (g.querySelector('.g-scale.g-track').getBoundingClientRect().width) / (+g.style.getPropertyValue('--days') || 77);
+    const weekStart = Math.floor(day / 7) * 7;
+    sc.scrollLeft = Math.max(0, weekStart * dayPx - 8);
+  }
+  function toggleG(sid) {
+    gCollapsed[sid] = !gCollapsed[sid];
+    document.querySelectorAll(`[data-gs="${sid}"]`).forEach(n => n.classList.toggle('is-hidden', !!gCollapsed[sid]));
+    document.querySelectorAll(`.g-lab[data-gsp="${sid}"]`).forEach(n => { n.classList.toggle('is-collapsed', !!gCollapsed[sid]); n.setAttribute('aria-expanded', String(!gCollapsed[sid])); });
   }
 
   function calc() {
@@ -754,7 +826,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   }
 
   function summaryText() {
-    const c = calc(); const Ls = ['Роадмап сайта Dizio · 4 спринта (черновик)', ''];
+    const c = calc(); const Ls = ['Dizio · 4 спринта · роадмап проекта (черновик)', ''];
     c.sp.forEach(x => { Ls.push(`Спринт ${x.s.num} · ${x.s.title} · ${fmt(x.s.start)}–${fmt(x.s.end)} · ${spMoney(x)}${x.s.fixed ? '' : ' (уточняется)'}`); x.on.forEach(t => Ls.push(`  — ${t.name} [${PRIO[t.prio]}] ${priceText(t)}`)); Ls.push(''); });
     Ls.push(`Итого: ${'≈ ' + rr(c.lo, c.hi)}${c.ask ? ` + ${c.ask} задач после оценки` : ''}`);
     return Ls.join('\n').replace(/\u00a0/g, ' ');
@@ -778,13 +850,14 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     'Это черновик для обсуждения: состав и порядок спринтов утверждаем вместе.'
   ].map(t => `<li>${BULLET}<span>${esc(t)}</span></li>`).join('');
 
-  renderGantt(); renderSprints(); renderBacklog(); update();
+  renderGantt(); scrollGanttToToday(); renderSprints(); renderBacklog(); update();
 
   document.addEventListener('click', e => {
     const sw = e.target.closest('[data-sw]');
     const row = !sw && e.target.closest('.row-click');
     if (sw || row) { const id = sw ? sw.dataset.sw : row.dataset.row; const tk = ALL.find(t => t.id === id); if (!tk || tk.inc || tk.fx) return; state.on[id] = !state.on[id]; update(); return; }
     const tg = e.target.closest('[data-toggle]'); if (tg) { state.open[tg.dataset.toggle] = !state.open[tg.dataset.toggle]; update(); return; }
+    const gsp = e.target.closest('[data-gsp]'); if (gsp) { toggleG(gsp.dataset.gsp); return; }
     const go = e.target.closest('[data-goto]'); if (go) { state.open[go.dataset.goto] = true; update(); document.getElementById(go.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; if (filter !== 'all') SPRINTS.forEach(s => { state.open[s.id] = true; }); update(); return; }
     if (e.target.closest('[data-expand]')) { SPRINTS.forEach(s => { state.open[s.id] = true; }); update(); return; }
@@ -794,6 +867,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     if (e.target.closest('[data-copy-mail]')) { copy(document.getElementById('mail').textContent, '[data-mail-status]'); }
   });
 })();
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('[data-gsp]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleG(g.dataset.gsp); } });
 </script>
 </body>
 </html>
